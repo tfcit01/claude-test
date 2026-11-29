@@ -556,9 +556,6 @@
             <button type="button" onclick="filterCases('EXEMPT')" data-filter="EXEMPT" class="case-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
               免稅銷售 (6)
             </button>
-            <button type="button" onclick="filterCases('ZERO_TAXID')" data-filter="ZERO_TAXID" class="case-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 transition">
-              ★ 外交官＋統編 (0)
-            </button>
             <button type="button" onclick="filterCases('VOUCHER_NO_INV')" data-filter="VOUCHER_NO_INV" class="case-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition">
               ★ 全額專商禮券免開發票 (3)
             </button>
@@ -691,6 +688,39 @@
   </div>
 
   <script>
+    // =========================================================================
+    // 1. 頁籤切換邏輯 (Tab 1: 發票圖鑑 / Tab 2: 27項交易測試執行表)
+    // =========================================================================
+    let currentTab = 'visual';
+
+    function switchTab(tabName) {
+      currentTab = tabName;
+      const panelVisual = document.getElementById('tab-panel-visual');
+      const panelCases = document.getElementById('tab-panel-cases');
+      const btnVisual = document.getElementById('tab-btn-visual');
+      const btnCases = document.getElementById('tab-btn-cases');
+
+      if (!panelVisual || !panelCases || !btnVisual || !btnCases) return;
+
+      if (tabName === 'visual') {
+        panelVisual.classList.remove('hidden');
+        panelVisual.classList.add('block');
+        panelCases.classList.remove('block');
+        panelCases.classList.add('hidden');
+
+        btnVisual.className = 'px-4 py-2.5 text-xs sm:text-sm font-bold rounded-t-xl bg-slate-100 text-slate-900 border-t-2 border-indigo-500 transition flex items-center gap-2';
+        btnCases.className = 'px-4 py-2.5 text-xs sm:text-sm font-bold rounded-t-xl bg-slate-700/70 text-slate-300 hover:bg-slate-700 hover:text-white transition flex items-center gap-2';
+      } else {
+        panelCases.classList.remove('hidden');
+        panelCases.classList.add('block');
+        panelVisual.classList.remove('block');
+        panelVisual.classList.add('hidden');
+
+        btnCases.className = 'px-4 py-2.5 text-xs sm:text-sm font-bold rounded-t-xl bg-slate-100 text-slate-900 border-t-2 border-amber-500 transition flex items-center gap-2';
+        btnVisual.className = 'px-4 py-2.5 text-xs sm:text-sm font-bold rounded-t-xl bg-slate-700/70 text-slate-300 hover:bg-slate-700 hover:text-white transition flex items-center gap-2';
+      }
+    }
+
     // =========================================================================
     // 2. 頁籤一：實體發票樣張模式設定
     // =========================================================================
@@ -992,8 +1022,6 @@
         const key = btn.getAttribute('data-filter');
         if (key === catKey) {
           btn.className = 'case-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white shadow-xs transition';
-        } else if (key === 'ZERO_TAXID') {
-          btn.className = 'case-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200 hover:bg-indigo-100 transition';
         } else if (key === 'VOUCHER_NO_INV') {
           btn.className = 'case-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 transition';
         } else {
