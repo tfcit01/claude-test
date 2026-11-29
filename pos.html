@@ -1129,12 +1129,13 @@
 
       if (sourceType === 'cases') {
         if (mainTitle) mainTitle.textContent = 'POS 程式更版 — 交易測試執行簽核表';
+        // 調整欄寬比例：序號(w-11)、宣告類型(w-20)、測試 CASE 情境(自動延展最寬、首行不折行)、實測發票/備註(縮小為 w-36)、執行結果(w-20)
         thead.innerHTML = `
-          <th class="border border-slate-400 px-2 py-2 w-12 text-center">序號</th>
-          <th class="border border-slate-400 px-2 py-2 w-20 text-center">宣告類型</th>
-          <th class="border border-slate-400 px-2.5 py-2 w-56 text-left">測試 CASE 情境</th>
-          <th class="border border-slate-400 px-3 py-2 text-left">實測發票/備註</th>
-          <th class="border border-slate-400 px-2 py-2 w-20 text-center">執行結果</th>
+          <th class="border border-slate-400 px-1.5 py-2 w-11 text-center whitespace-nowrap">序號</th>
+          <th class="border border-slate-400 px-1.5 py-2 w-20 text-center whitespace-nowrap">宣告類型</th>
+          <th class="border border-slate-400 px-3 py-2 text-left">測試 CASE 情境</th>
+          <th class="border border-slate-400 px-2 py-2 w-36 text-left whitespace-nowrap">實測發票/備註</th>
+          <th class="border border-slate-400 px-1.5 py-2 w-20 text-center whitespace-nowrap">執行結果</th>
         `;
         tbody.innerHTML = testCasesData.map(item => {
           const st = caseState[item.seq] || { checked: false, note: '' };
@@ -1143,14 +1144,14 @@
           const restLinesHtml = lines.slice(1).map(l => `<div class="text-[11px] text-slate-600">${l}</div>`).join('');
           return `
             <tr>
-              <td class="border border-slate-400 px-2 py-1.5 text-center mono font-bold">${item.seq}</td>
-              <td class="border border-slate-400 px-2 py-1.5 text-center font-semibold">${item.type}</td>
-              <td class="border border-slate-400 px-2.5 py-1.5 w-56 text-slate-800 break-words">
-                <div class="font-semibold">${firstLine}</div>
+              <td class="border border-slate-400 px-1.5 py-1.5 text-center mono font-bold whitespace-nowrap">${item.seq}</td>
+              <td class="border border-slate-400 px-1.5 py-1.5 text-center font-semibold whitespace-nowrap">${item.type}</td>
+              <td class="border border-slate-400 px-3 py-1.5 text-slate-800">
+                <div class="font-semibold whitespace-nowrap">${firstLine}</div>
                 ${restLinesHtml}
               </td>
-              <td class="border border-slate-400 px-3 py-1.5 mono text-[11px] text-slate-700 break-words">${st.note || ''}</td>
-              <td class="border border-slate-400 px-2 py-1.5 text-center font-bold ${st.checked ? 'text-emerald-700' : 'text-slate-500'}">
+              <td class="border border-slate-400 px-2 py-1.5 w-36 mono text-[11px] text-slate-700 break-all">${st.note || ''}</td>
+              <td class="border border-slate-400 px-1.5 py-1.5 text-center font-bold whitespace-nowrap ${st.checked ? 'text-emerald-700' : 'text-slate-500'}">
                 ${st.checked ? '☑ 通過' : '☐ 待測'}
               </td>
             </tr>
