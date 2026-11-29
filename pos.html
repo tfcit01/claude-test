@@ -123,9 +123,6 @@
               <button type="button" id="btn-b2b" onclick="setMode('b2b')" class="w-full text-left px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
                 模式 B：有統編發票（需強制印出明細＋稅額拆分）
               </button>
-              <button type="button" id="btn-zero" onclick="setMode('zero')" class="w-full text-left px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
-                模式 C：零稅率（外交官／外銷專櫃，含統編交叉驗證）
-              </button>
             </div>
           </div>
 
@@ -161,168 +158,170 @@
               <span id="mode-tag" class="self-start text-xs font-semibold px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700">一般無統編</span>
             </div>
 
-            <!-- 上下直向排列容器 -->
-            <div id="receipt-wrapper" class="flex flex-col gap-3.5 items-center select-none max-w-[300px] mx-auto w-full transition-all">
+            <!-- 上下直向排列容器（預留左側空間給外側紅色標註圓點） -->
+            <div class="pl-5 pr-1">
+              <div id="receipt-wrapper" class="flex flex-col gap-3.5 items-center select-none max-w-[290px] mx-auto w-full transition-all">
 
-              <!-- ================= 上聯：電子發票證明聯 ================= -->
-              <div id="upper-slip" class="w-full thermal-pink rounded-sm px-3.5 py-4 text-neutral-900 relative border border-[#d97e6c]/60">
-                <!-- 標註 1：品牌與期別 -->
-                <div class="relative text-center">
-                  <span class="callout-badge absolute -left-2 -top-1 bg-rose-600 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center shadow" title="檢查電子發票證明聯抬頭與雙月期別">1</span>
-                  <div class="text-xl brand-101 tracking-widest">TAIPEI 101</div>
-                  <div class="text-[19px] font-extrabold tracking-wider mt-0.5 leading-tight">電子發票證明聯</div>
-                  <div class="text-[21px] font-extrabold tracking-wider leading-tight">115年11-12月</div>
-                </div>
-
-                <!-- 標註 2：發票字軌號碼 -->
-                <div class="relative text-center my-1">
-                  <span class="callout-badge absolute -left-2 top-1 bg-rose-600 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center shadow" title="檢查發票字軌號碼">2</span>
-                  <div id="right-inv-no" class="text-[22px] font-extrabold mono tracking-tight">NE-58207426</div>
-                </div>
-
-                <!-- 標註 3：交易時間、隨機碼、總計、賣方/買方統編 -->
-                <div class="relative text-[11.5px] leading-snug space-y-0.5 mt-1">
-                  <span class="callout-badge absolute -left-2 top-1 bg-rose-600 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center shadow" title="檢查隨機碼、總計金額與買賣方統編">3</span>
-                  <div class="mono">2026-11-23 17:05:39</div>
-                  <div class="flex justify-between items-baseline">
-                    <span>隨機碼:<strong class="mono">9686</strong></span>
-                    <span class="font-bold">總計:<strong id="right-total" class="mono text-sm">100</strong></span>
-                  </div>
-                  <div class="flex justify-between items-center mono">
-                    <span>賣方:16095410</span>
-                    <span id="right-buyer-taxid" class="hidden font-extrabold bg-white/60 px-1.5 py-0.2 rounded text-rose-800">買方:87654321</span>
-                  </div>
-                </div>
-
-                <!-- 標註 4：一維條碼與雙 QR Code -->
-                <div class="relative my-2.5">
-                  <span class="callout-badge absolute -left-2 top-2 bg-rose-600 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center shadow" title="檢查一維條碼與左右QR Code是否完整可掃">4</span>
-                  <!-- Code39 一維條碼 -->
-                  <div class="w-11/12 mx-auto h-8 flex items-stretch justify-between gap-[1px]">
-                    <div class="bg-neutral-900 w-1"></div><div class="bg-neutral-900 w-0.5"></div><div class="bg-neutral-900 w-1.5"></div>
-                    <div class="bg-neutral-900 w-0.5"></div><div class="bg-neutral-900 w-1"></div><div class="bg-neutral-900 w-2"></div>
-                    <div class="bg-neutral-900 w-0.5"></div><div class="bg-neutral-900 w-1"></div><div class="bg-neutral-900 w-0.5"></div>
-                    <div class="bg-neutral-900 w-1.5"></div><div class="bg-neutral-900 w-1"></div><div class="bg-neutral-900 w-0.5"></div>
-                    <div class="bg-neutral-900 w-2"></div><div class="bg-neutral-900 w-1"></div><div class="bg-neutral-900 w-0.5"></div>
-                    <div class="bg-neutral-900 w-1.5"></div><div class="bg-neutral-900 w-0.5"></div><div class="bg-neutral-900 w-1"></div>
-                    <div class="bg-neutral-900 w-1.5"></div><div class="bg-neutral-900 w-0.5"></div><div class="bg-neutral-900 w-1"></div>
-                    <div class="bg-neutral-900 w-1"></div><div class="bg-neutral-900 w-0.5"></div><div class="bg-neutral-900 w-1.5"></div>
+                <!-- ================= 上聯：電子發票證明聯 ================= -->
+                <div id="upper-slip" class="w-full thermal-pink rounded-sm px-3.5 py-4 text-neutral-900 relative border border-[#d97e6c]/60">
+                  <!-- 標註 1：品牌與期別（外移至發票左側邊緣外） -->
+                  <div class="relative text-center">
+                    <span class="callout-badge absolute -left-7 -top-0.5 bg-rose-600 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center shadow ring-2 ring-white/80" title="檢查電子發票證明聯抬頭與雙月期別">1</span>
+                    <div class="text-xl brand-101 tracking-widest">TAIPEI 101</div>
+                    <div class="text-[19px] font-extrabold tracking-wider mt-0.5 leading-tight">電子發票證明聯</div>
+                    <div class="text-[21px] font-extrabold tracking-wider leading-tight">115年11-12月</div>
                   </div>
 
-                  <!-- 左右兩個 QR Code -->
-                  <div class="flex justify-between items-center mt-2.5 px-2 gap-3">
-                    <div class="w-[74px] h-[74px] border-[1.5px] border-neutral-900 p-1 grid grid-cols-5 grid-rows-5 gap-0.5 bg-transparent">
-                      <div class="bg-neutral-900 col-span-2 row-span-2"></div>
-                      <div class="bg-neutral-900"></div><div></div><div class="bg-neutral-900"></div>
-                      <div></div><div class="bg-neutral-900"></div><div class="bg-neutral-900"></div>
-                      <div class="bg-neutral-900"></div><div class="bg-neutral-900 col-span-2"></div><div></div><div class="bg-neutral-900"></div>
-                      <div class="bg-neutral-900 col-span-2 row-span-2"></div>
-                      <div class="bg-neutral-900"></div><div class="bg-neutral-900"></div><div></div>
-                      <div class="bg-neutral-900"></div><div></div><div class="bg-neutral-900"></div>
+                  <!-- 標註 2：發票字軌號碼（外移至發票左側邊緣外） -->
+                  <div class="relative text-center my-1">
+                    <span class="callout-badge absolute -left-7 top-1 bg-rose-600 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center shadow ring-2 ring-white/80" title="檢查發票字軌號碼">2</span>
+                    <div id="right-inv-no" class="text-[22px] font-extrabold mono tracking-tight">NE-58207426</div>
+                  </div>
+
+                  <!-- 標註 3：交易時間、隨機碼、總計、賣方/買方統編（外移至發票左側邊緣外） -->
+                  <div class="relative text-[11.5px] leading-snug space-y-0.5 mt-1">
+                    <span class="callout-badge absolute -left-7 top-0.5 bg-rose-600 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center shadow ring-2 ring-white/80" title="檢查隨機碼、總計金額與買賣方統編">3</span>
+                    <div class="mono">2026-11-23 17:05:39</div>
+                    <div class="flex justify-between items-baseline">
+                      <span>隨機碼:<strong class="mono">9686</strong></span>
+                      <span class="font-bold">總計:<strong id="right-total" class="mono text-sm">100</strong></span>
                     </div>
-                    <div class="w-[74px] h-[74px] border-[1.5px] border-neutral-900 p-1 grid grid-cols-5 grid-rows-5 gap-0.5 bg-transparent">
-                      <div></div><div class="bg-neutral-900"></div><div class="bg-neutral-900"></div><div class="bg-neutral-900 col-span-2 row-span-2"></div>
-                      <div class="bg-neutral-900"></div><div class="bg-neutral-900"></div><div></div>
-                      <div class="bg-neutral-900 col-span-2"></div><div class="bg-neutral-900"></div><div></div><div class="bg-neutral-900"></div>
-                      <div class="bg-neutral-900"></div><div></div><div class="bg-neutral-900"></div><div class="bg-neutral-900"></div><div></div>
-                      <div></div><div class="bg-neutral-900"></div><div class="bg-neutral-900"></div><div></div><div class="bg-neutral-900"></div>
+                    <div class="flex justify-between items-center mono">
+                      <span>賣方:16095410</span>
+                      <span id="right-buyer-taxid" class="hidden font-extrabold bg-white/60 px-1.5 py-0.2 rounded text-rose-800">買方:87654321</span>
                     </div>
                   </div>
-                </div>
 
-                <!-- 底部退換貨提示與機台序號 -->
-                <div id="upper-footer" class="text-center text-[10.5px] leading-snug pt-1">
-                  <div>商品退換請持本聯及銷貨明細單</div>
-                  <div class="mono font-medium tracking-tight mt-0.5">B0527-L32813-000003 20261123</div>
-                </div>
+                  <!-- 標註 4：一維條碼與雙 QR Code（外移至發票左側邊緣外） -->
+                  <div class="relative my-2.5">
+                    <span class="callout-badge absolute -left-7 top-1.5 bg-rose-600 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center shadow ring-2 ring-white/80" title="檢查一維條碼與左右QR Code是否完整可掃">4</span>
+                    <!-- Code39 一維條碼 -->
+                    <div class="w-11/12 mx-auto h-8 flex items-stretch justify-between gap-[1px]">
+                      <div class="bg-neutral-900 w-1"></div><div class="bg-neutral-900 w-0.5"></div><div class="bg-neutral-900 w-1.5"></div>
+                      <div class="bg-neutral-900 w-0.5"></div><div class="bg-neutral-900 w-1"></div><div class="bg-neutral-900 w-2"></div>
+                      <div class="bg-neutral-900 w-0.5"></div><div class="bg-neutral-900 w-1"></div><div class="bg-neutral-900 w-0.5"></div>
+                      <div class="bg-neutral-900 w-1.5"></div><div class="bg-neutral-900 w-1"></div><div class="bg-neutral-900 w-0.5"></div>
+                      <div class="bg-neutral-900 w-2"></div><div class="bg-neutral-900 w-1"></div><div class="bg-neutral-900 w-0.5"></div>
+                      <div class="bg-neutral-900 w-1.5"></div><div class="bg-neutral-900 w-0.5"></div><div class="bg-neutral-900 w-1"></div>
+                      <div class="bg-neutral-900 w-1.5"></div><div class="bg-neutral-900 w-0.5"></div><div class="bg-neutral-900 w-1"></div>
+                      <div class="bg-neutral-900 w-1"></div><div class="bg-neutral-900 w-0.5"></div><div class="bg-neutral-900 w-1.5"></div>
+                    </div>
 
-                <!-- 模式 B/C 專用：連印不可切斷提示線 -->
-                <div id="b2b-continuous-divider" class="hidden mt-3 pt-2 border-t-2 border-dashed border-rose-800/70 text-center">
-                  <span id="continuous-divider-text" class="inline-block bg-rose-700 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow-sm">
-                    ▼ 統編發票須與明細連印（不可裁切分開）▼
-                  </span>
-                </div>
-              </div>
-
-              <!-- ================= 下聯：銷貨明細表 ================= -->
-              <div id="lower-slip" class="w-full thermal-pink rounded-sm px-3.5 py-4 text-[11px] leading-[1.38] relative border border-[#d97e6c]/60">
-                <!-- 標註 1：品牌抬頭與營業人基本資料 -->
-                <div class="relative text-center pb-1.5">
-                  <span class="callout-badge absolute -left-2 -top-1 bg-rose-600 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center shadow" title="檢查抬頭、統編、地址與機台資訊">1</span>
-                  <div class="text-xl brand-101 tracking-widest text-neutral-900">TAIPEI 101</div>
-                  <div class="text-sm font-bold tracking-[0.28em] mt-0.5">銷 貨 明 細 表</div>
-                </div>
-
-                <div class="space-y-0.5 text-[10.5px] text-neutral-900/95">
-                  <div>營業人統編：<span class="mono">16095410</span></div>
-                  <div>台北金融大樓股份有限公司</div>
-                  <div>台北市信義區市府路45號</div>
-                  <div>B1~5F、B1之一、4F之一及6F之一、</div>
-                  <div>台北市信義區信義路五段7號</div>
-                  <div>59~60樓、89樓、101樓</div>
-                  <div>電話：<span class="mono">02-81018800</span></div>
-                  <div>入帳日期：<span class="mono">2026/11/23</span></div>
-                  <div>列印日期：<span class="mono">2026/11/23 17:05</span></div>
-                  <div class="mono">機號:L32813 序:000003收銀:66666666</div>
-                  <div>櫃號:<span class="mono">B0527</span> 櫃名:蕭邦錶</div>
-                  <div>發票號碼：<span id="left-inv-no" class="mono font-bold">NE58207426</span></div>
-                  <div class="pt-0.5 text-[10px] leading-tight">
-                    贈品兌換請持本聯及發票證明聯至B1客服中心辦理;退貨請持本聯及發票證明辦理
-                  </div>
-                </div>
-
-                <!-- 標註 5：銷貨明細商品與稅別記號 -->
-                <div class="relative mt-2.5 pt-2 border-t border-neutral-900/25">
-                  <span class="callout-badge absolute -left-2 top-2 bg-rose-600 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center shadow" title="檢查商品明細、單價數量小計與稅記號">5</span>
-                  <div id="left-items" class="space-y-1.5 mono text-[11px]">
-                    <!-- 動態填入明細 -->
-                  </div>
-                </div>
-
-                <!-- 標註 6：小計、稅額彙總、刷卡授權與購買總數量 -->
-                <div class="relative mt-2 pt-1.5 border-t border-neutral-900/25 mono text-[11px] space-y-0.5">
-                  <span class="callout-badge absolute -left-2 top-1.5 bg-rose-600 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center shadow" title="檢查稅額拆分、付款授權與總數量">6</span>
-                  <div class="flex justify-between font-bold">
-                    <span>小計</span>
-                    <span id="left-subtotal">100</span>
-                  </div>
-                  <!-- 統編或零稅率時顯示明細稅額拆算 -->
-                  <div id="left-tax-breakdown" class="text-[10px] space-y-0.5 pt-0.5 text-neutral-900/90">
-                    <!-- 動態填入稅別拆算 -->
-                  </div>
-                  <div class="flex justify-between pt-0.5">
-                    <span id="left-pay-method">聯信-連 493817*******08</span>
-                    <span id="left-pay-amount">100</span>
-                  </div>
-                  <div>調閱編號:000001</div>
-                  <div>授權編號:010001</div>
-                  <div>購買總數量：<span id="left-qty-total">1件</span></div>
-                </div>
-
-                <!-- 標註 7：裁切虛線與底部發票金額＋條碼 -->
-                <div class="mt-2 pt-2 border-t border-dashed border-neutral-900/50 relative">
-                  <span class="callout-badge absolute -left-2 top-2 bg-rose-600 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center shadow" title="檢查底部發票金額與櫃號條碼一致性">7</span>
-                  <div class="flex justify-between items-baseline font-bold text-xs">
-                    <span>發票金額</span>
-                    <span id="left-bottom-amount" class="mono text-sm">100</span>
-                  </div>
-                  <div class="flex items-end justify-between gap-2 mt-1">
-                    <span class="font-extrabold text-sm mono">B0527</span>
-                    <div class="flex-1">
-                      <div class="h-6 flex items-stretch justify-between gap-[1px]">
-                        <div class="bg-neutral-900 w-1"></div><div class="bg-neutral-900 w-0.5"></div><div class="bg-neutral-900 w-1.5"></div>
-                        <div class="bg-neutral-900 w-0.5"></div><div class="bg-neutral-900 w-1"></div><div class="bg-neutral-900 w-1.5"></div>
-                        <div class="bg-neutral-900 w-0.5"></div><div class="bg-neutral-900 w-1"></div><div class="bg-neutral-900 w-0.5"></div>
-                        <div class="bg-neutral-900 w-1.5"></div><div class="bg-neutral-900 w-1"></div><div class="bg-neutral-900 w-0.5"></div>
-                        <div class="bg-neutral-900 w-1.5"></div><div class="bg-neutral-900 w-1"></div><div class="bg-neutral-900 w-0.5"></div>
-                        <div class="bg-neutral-900 w-1"></div><div class="bg-neutral-900 w-0.5"></div><div class="bg-neutral-900 w-1.5"></div>
+                    <!-- 左右兩個 QR Code -->
+                    <div class="flex justify-between items-center mt-2.5 px-2 gap-3">
+                      <div class="w-[74px] h-[74px] border-[1.5px] border-neutral-900 p-1 grid grid-cols-5 grid-rows-5 gap-0.5 bg-transparent">
+                        <div class="bg-neutral-900 col-span-2 row-span-2"></div>
+                        <div class="bg-neutral-900"></div><div></div><div class="bg-neutral-900"></div>
+                        <div></div><div class="bg-neutral-900"></div><div class="bg-neutral-900"></div>
+                        <div class="bg-neutral-900"></div><div class="bg-neutral-900 col-span-2"></div><div></div><div class="bg-neutral-900"></div>
+                        <div class="bg-neutral-900 col-span-2 row-span-2"></div>
+                        <div class="bg-neutral-900"></div><div class="bg-neutral-900"></div><div></div>
+                        <div class="bg-neutral-900"></div><div></div><div class="bg-neutral-900"></div>
                       </div>
-                      <div class="text-[9.5px] text-center mono tracking-tight">*11512NE582074269686*</div>
+                      <div class="w-[74px] h-[74px] border-[1.5px] border-neutral-900 p-1 grid grid-cols-5 grid-rows-5 gap-0.5 bg-transparent">
+                        <div></div><div class="bg-neutral-900"></div><div class="bg-neutral-900"></div><div class="bg-neutral-900 col-span-2 row-span-2"></div>
+                        <div class="bg-neutral-900"></div><div class="bg-neutral-900"></div><div></div>
+                        <div class="bg-neutral-900 col-span-2"></div><div class="bg-neutral-900"></div><div></div><div class="bg-neutral-900"></div>
+                        <div class="bg-neutral-900"></div><div></div><div class="bg-neutral-900"></div><div class="bg-neutral-900"></div><div></div>
+                        <div></div><div class="bg-neutral-900"></div><div class="bg-neutral-900"></div><div></div><div class="bg-neutral-900"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 底部退換貨提示與機台序號 -->
+                  <div id="upper-footer" class="text-center text-[10.5px] leading-snug pt-1">
+                    <div>商品退換請持本聯及銷貨明細單</div>
+                    <div class="mono font-medium tracking-tight mt-0.5">B0527-L32813-000003 20261123</div>
+                  </div>
+
+                  <!-- 模式 B/C 專用：連印不可切斷提示線 -->
+                  <div id="b2b-continuous-divider" class="hidden mt-3 pt-2 border-t-2 border-dashed border-rose-800/70 text-center">
+                    <span id="continuous-divider-text" class="inline-block bg-rose-700 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow-sm">
+                      ▼ 統編發票須與明細連印（不可裁切分開）▼
+                    </span>
+                  </div>
+                </div>
+
+                <!-- ================= 下聯：銷貨明細表 ================= -->
+                <div id="lower-slip" class="w-full thermal-pink rounded-sm px-3.5 py-4 text-[11px] leading-[1.38] relative border border-[#d97e6c]/60">
+                  <!-- 標註 1：品牌抬頭與營業人基本資料（外移至明細左側邊緣外） -->
+                  <div class="relative text-center pb-1.5">
+                    <span class="callout-badge absolute -left-7 -top-0.5 bg-rose-600 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center shadow ring-2 ring-white/80" title="檢查抬頭、統編、地址與機台資訊">1</span>
+                    <div class="text-xl brand-101 tracking-widest text-neutral-900">TAIPEI 101</div>
+                    <div class="text-sm font-bold tracking-[0.28em] mt-0.5">銷 貨 明 細 表</div>
+                  </div>
+
+                  <div class="space-y-0.5 text-[10.5px] text-neutral-900/95">
+                    <div>營業人統編：<span class="mono">16095410</span></div>
+                    <div>台北金融大樓股份有限公司</div>
+                    <div>台北市信義區市府路45號</div>
+                    <div>B1~5F、B1之一、4F之一及6F之一、</div>
+                    <div>台北市信義區信義路五段7號</div>
+                    <div>59~60樓、89樓、101樓</div>
+                    <div>電話：<span class="mono">02-81018800</span></div>
+                    <div>入帳日期：<span class="mono">2026/11/23</span></div>
+                    <div>列印日期：<span class="mono">2026/11/23 17:05</span></div>
+                    <div class="mono">機號:L32813 序:000003收銀:66666666</div>
+                    <div>櫃號:<span class="mono">B0527</span> 櫃名:蕭邦錶</div>
+                    <div>發票號碼：<span id="left-inv-no" class="mono font-bold">NE58207426</span></div>
+                    <div class="pt-0.5 text-[10px] leading-tight">
+                      贈品兌換請持本聯及發票證明聯至B1客服中心辦理;退貨請持本聯及發票證明辦理
+                    </div>
+                  </div>
+
+                  <!-- 標註 5：銷貨明細商品與稅別記號（外移至明細左側邊緣外） -->
+                  <div class="relative mt-2.5 pt-2 border-t border-neutral-900/25">
+                    <span class="callout-badge absolute -left-7 top-1.5 bg-rose-600 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center shadow ring-2 ring-white/80" title="檢查商品明細、單價數量小計與稅記號">5</span>
+                    <div id="left-items" class="space-y-1.5 mono text-[11px]">
+                      <!-- 動態填入明細 -->
+                    </div>
+                  </div>
+
+                  <!-- 標註 6：小計、稅額彙總、刷卡授權與購買總數量（外移至明細左側邊緣外） -->
+                  <div class="relative mt-2 pt-1.5 border-t border-neutral-900/25 mono text-[11px] space-y-0.5">
+                    <span class="callout-badge absolute -left-7 top-1 bg-rose-600 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center shadow ring-2 ring-white/80" title="檢查稅額拆分、付款授權與總數量">6</span>
+                    <div class="flex justify-between font-bold">
+                      <span>小計</span>
+                      <span id="left-subtotal">100</span>
+                    </div>
+                    <!-- 統編或零稅率時顯示明細稅額拆算 -->
+                    <div id="left-tax-breakdown" class="text-[10px] space-y-0.5 pt-0.5 text-neutral-900/90">
+                      <!-- 動態填入稅別拆算 -->
+                    </div>
+                    <div class="flex justify-between pt-0.5">
+                      <span id="left-pay-method">聯信-連 493817*******08</span>
+                      <span id="left-pay-amount">100</span>
+                    </div>
+                    <div>調閱編號:000001</div>
+                    <div>授權編號:010001</div>
+                    <div>購買總數量：<span id="left-qty-total">1件</span></div>
+                  </div>
+
+                  <!-- 標註 7：裁切虛線與底部發票金額＋條碼（外移至明細左側邊緣外） -->
+                  <div class="mt-2 pt-2 border-t border-dashed border-neutral-900/50 relative">
+                    <span class="callout-badge absolute -left-7 top-1.5 bg-rose-600 text-white text-xs font-bold w-5 h-5 rounded-full flex items-center justify-center shadow ring-2 ring-white/80" title="檢查底部發票金額與櫃號條碼一致性">7</span>
+                    <div class="flex justify-between items-baseline font-bold text-xs">
+                      <span>發票金額</span>
+                      <span id="left-bottom-amount" class="mono text-sm">100</span>
+                    </div>
+                    <div class="flex items-end justify-between gap-2 mt-1">
+                      <span class="font-extrabold text-sm mono">B0527</span>
+                      <div class="flex-1">
+                        <div class="h-6 flex items-stretch justify-between gap-[1px]">
+                          <div class="bg-neutral-900 w-1"></div><div class="bg-neutral-900 w-0.5"></div><div class="bg-neutral-900 w-1.5"></div>
+                          <div class="bg-neutral-900 w-0.5"></div><div class="bg-neutral-900 w-1"></div><div class="bg-neutral-900 w-1.5"></div>
+                          <div class="bg-neutral-900 w-0.5"></div><div class="bg-neutral-900 w-1"></div><div class="bg-neutral-900 w-0.5"></div>
+                          <div class="bg-neutral-900 w-1.5"></div><div class="bg-neutral-900 w-1"></div><div class="bg-neutral-900 w-0.5"></div>
+                          <div class="bg-neutral-900 w-1.5"></div><div class="bg-neutral-900 w-1"></div><div class="bg-neutral-900 w-0.5"></div>
+                          <div class="bg-neutral-900 w-1"></div><div class="bg-neutral-900 w-0.5"></div><div class="bg-neutral-900 w-1.5"></div>
+                        </div>
+                        <div class="text-[9.5px] text-center mono tracking-tight">*11512NE582074269686*</div>
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
 
+              </div>
             </div>
 
             <p id="receipt-caption" class="text-[11px] text-slate-600 text-center mt-3 leading-relaxed">
@@ -402,7 +401,7 @@
                     <span class="bg-rose-600 text-white text-xs font-bold w-5 h-5 rounded-full inline-flex items-center justify-center shrink-0 shadow-sm">3</span>
                     隨機碼 4 碼、賣方統編 8 碼、買方統編與「連印不裁切」正確
                   </div>
-                  <p class="text-xs text-slate-500 mt-0.5">無統編時證明聯與明細分開印出且不印買方統編；<strong>有統編（含外交官機關統編）時必須清楚印出「買方: 8碼統編」，且證明聯與交易明細必須連在一起印出</strong>。</p>
+                  <p class="text-xs text-slate-500 mt-0.5">無統編時證明聯與明細分開印出且不印買方統編；<br><strong>有統編時必須清楚印出「買方: 8碼統編」，且證明聯與交易明細必須連在一起印出</strong>。</p>
                 </div>
               </label>
 
@@ -464,9 +463,9 @@
                 <div class="flex-1 text-sm">
                   <div class="font-semibold text-slate-800 flex items-center gap-2">
                     <span class="bg-rose-600 text-white text-xs font-bold w-5 h-5 rounded-full inline-flex items-center justify-center shrink-0 shadow-sm">6</span>
-                    零稅率（外交官）＋ 機關統一編號時，稅額必須為 0 且不外加 5%
+                    零稅率（外交官）不可與 統一編號 併用
                   </div>
-                  <p class="text-xs text-slate-500 mt-0.5">外交使領館或免稅機構持免稅證且輸入機關統編時，證明聯須印出買方統編，但營業稅額須為 <strong>0</strong>、稅別記號為 <strong>TZ / 零稅</strong>，不可被系統自動當成一般 B2B 拆算 5% 稅額。</p>
+                  <p class="text-xs text-slate-500 mt-0.5">駐臺外交機構或其人員適用零稅率時，應登錄外交部核發「免徵營業稅證明卡」上的「免稅證證號」，不可輸入統一編號，系統應設計防呆阻擋。</p>
                 </div>
               </label>
             </div>
@@ -693,40 +692,7 @@
 
   <script>
     // =========================================================================
-    // 1. 頁籤切換邏輯 (Tab 1: 發票圖鑑 / Tab 2: 27項交易測試執行表)
-    // =========================================================================
-    let currentTab = 'visual';
-
-    function switchTab(tabName) {
-      currentTab = tabName;
-      const panelVisual = document.getElementById('tab-panel-visual');
-      const panelCases = document.getElementById('tab-panel-cases');
-      const btnVisual = document.getElementById('tab-btn-visual');
-      const btnCases = document.getElementById('tab-btn-cases');
-
-      if (!panelVisual || !panelCases || !btnVisual || !btnCases) return;
-
-      if (tabName === 'visual') {
-        panelVisual.classList.remove('hidden');
-        panelVisual.classList.add('block');
-        panelCases.classList.remove('block');
-        panelCases.classList.add('hidden');
-
-        btnVisual.className = 'px-4 py-2.5 text-xs sm:text-sm font-bold rounded-t-xl bg-slate-100 text-slate-900 border-t-2 border-indigo-500 transition flex items-center gap-2';
-        btnCases.className = 'px-4 py-2.5 text-xs sm:text-sm font-bold rounded-t-xl bg-slate-700/70 text-slate-300 hover:bg-slate-700 hover:text-white transition flex items-center gap-2';
-      } else {
-        panelCases.classList.remove('hidden');
-        panelCases.classList.add('block');
-        panelVisual.classList.remove('block');
-        panelVisual.classList.add('hidden');
-
-        btnCases.className = 'px-4 py-2.5 text-xs sm:text-sm font-bold rounded-t-xl bg-slate-100 text-slate-900 border-t-2 border-amber-500 transition flex items-center gap-2';
-        btnVisual.className = 'px-4 py-2.5 text-xs sm:text-sm font-bold rounded-t-xl bg-slate-700/70 text-slate-300 hover:bg-slate-700 hover:text-white transition flex items-center gap-2';
-      }
-    }
-
-    // =========================================================================
-    // 2. 頁籤一：實體發票樣張三種模式設定 (已移除混合稅別，強化外交官+統編)
+    // 2. 頁籤一：實體發票樣張模式設定
     // =========================================================================
     const modes = {
       b2c: {
@@ -763,23 +729,6 @@
         payAmount: '8,400',
         qtyTotal: '2件',
         total: '8,400'
-      },
-      zero: {
-        tag: '模式 C：零稅率（外交官／外銷專櫃＋機關統編）',
-        buyerTaxId: '買方:03795909(外交)',
-        showBuyer: true,
-        items: [
-          { code: 'F04', name: '限量機械腕錶（外交零稅）', qty: '1*5,300', sub: '5,300 TZ' }
-        ],
-        taxBreakdown: [
-          { label: '零稅率銷售額:', val: '5,300' },
-          { label: '營業稅額(0%):', val: '0' }
-        ],
-        subtotal: '5,300',
-        payMethod: '聯信-連 493817*******08',
-        payAmount: '5,300',
-        qtyTotal: '1件',
-        total: '5,300'
       }
     };
 
@@ -787,8 +736,8 @@
       const data = modes[modeKey];
       if (!data) return;
 
-      // 安全切換三個模式按鈕樣式
-      ['b2c', 'b2b', 'zero'].forEach(key => {
+      // 安全切換模式按鈕樣式
+      ['b2c', 'b2b'].forEach(key => {
         const btn = document.getElementById(`btn-${key}`);
         if (!btn) return;
         if (key === modeKey) {
@@ -850,7 +799,7 @@
         if (el) el.textContent = value;
       });
 
-      // 控制有統編（模式 B 或 模式 C）時，證明聯與明細連在一起印出、不可拆分
+      // 控制有統編（模式 B）時，證明聯與明細連在一起印出、不可拆分
       const wrapper = document.getElementById('receipt-wrapper');
       const upperSlip = document.getElementById('upper-slip');
       const lowerSlip = document.getElementById('lower-slip');
@@ -859,7 +808,7 @@
       const caption = document.getElementById('receipt-caption');
 
       if (wrapper && upperSlip && lowerSlip && divider && caption) {
-        if (modeKey === 'b2b' || modeKey === 'zero') {
+        if (modeKey === 'b2b') {
           wrapper.classList.remove('gap-3.5');
           wrapper.classList.add('gap-0');
           upperSlip.classList.remove('rounded-sm', 'border');
@@ -868,13 +817,9 @@
           lowerSlip.classList.add('rounded-b-sm', 'border-b', 'border-x', 'border-t-0', 'pt-2');
           divider.classList.remove('hidden');
           if (dividerText) {
-            dividerText.textContent = modeKey === 'zero'
-              ? '▼ 外交官輸入機關統編時，證明聯與明細連印且稅額為 0 ▼'
-              : '▼ 統編發票須與明細連印（不可裁切分開）▼';
+            dividerText.textContent = '▼ 統編發票須與明細連印（不可裁切分開）▼';
           }
-          caption.innerHTML = modeKey === 'zero'
-            ? '對照說明：<strong class="text-indigo-700">外交官＋機關統編交叉驗證</strong>：印出買方統編、稅記號 TZ、營業稅額 0'
-            : '對照說明：<strong class="text-rose-700">有統編發票須連印在同一張紙卷上（中間不可裁切）</strong>，紅色數字 <strong>1 ～ 7</strong> 對應右側查核表';
+          caption.innerHTML = '對照說明：<strong class="text-rose-700">有統編發票須連印在同一張紙卷上（中間不可裁切）</strong>，紅色數字 <strong>1 ～ 7</strong> 對應右側查核表';
         } else {
           wrapper.classList.remove('gap-0');
           wrapper.classList.add('gap-3.5');
