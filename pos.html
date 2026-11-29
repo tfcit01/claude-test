@@ -931,7 +931,7 @@
       {"seq": "017", "type": "信用卡載具", "cats": ["CARRIER"], "scenario": "商品1500元\n聯信1500元", "expected": "信用卡載具開立成功，不印出證明聯，明細顯示信用卡載具資訊。", "highlight": ""},
       {"seq": "018", "type": "會員載具", "cats": ["CARRIER"], "scenario": "商品1500元\n聯信1500元\n刷會員卡", "expected": "會員載具歸戶成功，不印出證明聯，明細印出會員卡號與載具資訊。", "highlight": ""},
       {"seq": "019", "type": "大額交易", "cats": [], "scenario": "新增一筆大額交易", "expected": "大額交易申請成功->審核成功->POS機成功開出大額交易發票", "highlight": ""},
-      {"seq": "020", "type": "自動兌換", "cats": [], "scenario": "聯信10000元\n刷會員卡", "expected": "POS機登錄會員成功，交易完成後發票上顯示得到抵用券", "highlight": ""},
+      {"seq": "020", "type": "自動兌換", "cats": [], "scenario": "商品10000元\n聯信10000元\n刷會員卡", "expected": "POS機登錄會員成功，交易完成後發票上顯示得到抵用券", "highlight": ""},
       {"seq": "021", "type": "電子禮券", "cats": [], "scenario": "商品價格為序號020得到的電子抵用券面額，全額抵用。", "expected": "【必檢】交易金額為0，不可印出發票", "highlight": ""},
       {"seq": "022", "type": "退貨", "cats": ["REFUND_CLOSE"], "scenario": "退掉序020", "expected": "POS機退貨並退刷，出現購物金買回發票，產生退貨明細", "highlight": ""},
       {"seq": "023", "type": "退貨", "cats": ["REFUND_CLOSE"], "scenario": "退掉序002", "expected": "作廢原交易並退刷", "highlight": ""},
