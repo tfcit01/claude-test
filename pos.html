@@ -441,9 +441,9 @@
                 <div class="flex-1 text-sm">
                   <div class="font-semibold text-slate-800 flex items-center gap-2">
                     <span class="bg-rose-600 text-white text-xs font-bold w-5 h-5 rounded-full inline-flex items-center justify-center shrink-0 shadow-sm">5</span>
-                    商品右側稅別記號正確（應稅 TX、免稅不印、零稅 TZ）
+                    商品右側稅別記號正確（應稅 TX、免稅 TN、零稅 TZ）
                   </div>
-                  <p class="text-xs text-slate-500 mt-0.5">應稅 <strong>TX </strong>；免稅 <strong>留空不印</strong>；零稅 <strong>TZ </strong>。</p>
+                  <p class="text-xs text-slate-500 mt-0.5">應稅 <strong>TX </strong>；免稅 <strong>TN</strong>；零稅 <strong>TZ</strong>。</p>
                 </div>
               </label>
 
@@ -912,16 +912,16 @@
     //    (完整依附件 101POS交易檢核表v0.0.1 1(1).xlsx 內容匯入)
     // =========================================================================
     const testCasesData = [
-      {"seq": "001", "type": "無統編", "cats": ["TAXABLE"], "scenario": "應稅銷售，應稅商品 + 未開支付\n商品1000元\n刷卡1000元\n無統編", "expected": "正常開立一般二聯發票（証明聯與明細分開裁切），總計 1000，稅別 TX。", "highlight": ""},
-      {"seq": "002", "type": "統編", "cats": ["TAXABLE"], "scenario": "應稅銷售，應稅商品 + 未開支付\n商品1000元\n刷卡1000元\n有統編\n請確認程式須有統編格式檢查機制", "expected": "1. 輸入錯誤統編（非8碼或邏輯錯誤）須阻擋。\n2. 正確統編印出買方統編，銷售額 952＋稅額 48＝1000，且證明聯與明細連印不裁切。", "highlight": "format"},
-      {"seq": "003", "type": "統編", "cats": ["TAXABLE"], "scenario": "應稅銷售，應稅商品 + 已開、未開支付\n商品1000元\n刷卡700元，專商禮券300\n有統編", "expected": "已開專商禮券 300 元不重複開立發票，發票總計僅開立 700 元（銷售額 667＋稅額 33），連印不裁切。", "highlight": ""},
-      {"seq": "004", "type": "無統編", "cats": ["TAXABLE", "VOUCHER_NO_INV"], "scenario": "應稅銷售，應稅商品 + 已開支付\n商品1000元\n專商禮券1000\n", "expected": "【必檢】全額已開支付（未開發票），機器「不得印出電子發票證明聯」，僅印出銷貨明細表。", "highlight": "voucher"},
-      {"seq": "005", "type": "外交官", "cats": ["TAXABLE"], "scenario": "應稅銷售，應稅商品 + 未開支付\n商品1000元\n刷卡1000元\n有外交官", "expected": "外交免稅證檢核通過，發票總計 1000，稅別記號 TZ，營業稅額為 0。", "highlight": ""},
-      {"seq": "006", "type": "外交官", "cats": ["TAXABLE"], "scenario": "應稅銷售，應稅商品 + 已開、未開支付\n商品1000元\n刷卡700元，專商禮券300\n有外交官", "expected": "扣除已開專商禮券 300 元，發票開立 700 元（零稅率銷售額 700、稅額 0、稅別 TZ）。", "highlight": ""},
-      {"seq": "007", "type": "外交官", "cats": ["TAXABLE", "VOUCHER_NO_INV"], "scenario": "應稅銷售，應稅商品 + 已開支付\n商品1000元\n專商禮券1000\n有外交官", "expected": "【必檢】全額專商禮券結帳（未開發票），確認「未印出電子發票證明聯」，僅出銷貨明細表。", "highlight": "voucher"},
-      {"seq": "008", "type": "無統編", "cats": ["EXEMPT"], "scenario": "免稅銷售，免稅商品 + 未開支付\n商品1000元\n刷卡1000元\n無統編", "expected": "正常開立無統編發票，免稅銷售額 1000，明細免稅記號正確（印 TN）。", "highlight": ""},
-      {"seq": "009", "type": "統編", "cats": ["EXEMPT"], "scenario": "免稅銷售，免稅商品 + 未開支付\n商品1000元\n刷卡1000元\n有統編\n請確認程式須有統編格式檢查機制", "expected": "1. 統編格式錯誤阻擋。\n2. 正確統編連印證明聯與明細，應稅銷售額 0、稅額 0、免稅銷售額 1000。", "highlight": "format"},
-      {"seq": "010", "type": "統編", "cats": ["EXEMPT"], "scenario": "免稅銷售，免稅商品 + 已開、未開支付\n商品1000元\n刷卡700元，專商禮券300\n有統編", "expected": "發票開立餘額 700 元（免稅銷售額 700、稅額 0），有統編連印不裁切。", "highlight": ""},
+      {"seq": "001", "type": "一般交易", "cats": ["TAXABLE"], "scenario": "商品1000元\n刷卡1000元\n無統編", "expected": "正常開立一般二聯發票（証明聯與明細分開裁切），總計 1000，稅別 TX。", "highlight": ""},
+      {"seq": "002", "type": "統編", "cats": ["TAXABLE"], "scenario": "商品1000元\n刷卡1000元\n統編16095410", "expected": "1. 輸入錯誤統編（非8碼或邏輯錯誤）須阻擋。\n2. 正確統編印出買方統編，銷售額 952＋稅額 48＝1000，且證明聯與明細連印不裁切。", "highlight": "format"},
+      {"seq": "003", "type": "統編、已開支付", "cats": ["TAXABLE"], "scenario": "商品1000元\n刷卡700元，專商禮券300\n統編16095410", "expected": "已開專商禮券 300 元不重複開立發票，發票總計僅開立 700 元（銷售額 667＋稅額 33），連印不裁切。", "highlight": ""},
+      {"seq": "004", "type": "已開支付", "cats": ["TAXABLE", "VOUCHER_NO_INV"], "scenario": "商品1000元\n專商禮券1000", "expected": "【必檢】全額已開支付，不可印出電子發票，僅會印出銷貨明細表", "highlight": "voucher"},
+      {"seq": "005", "type": "外交官", "cats": ["TAXABLE"], "scenario": "商品1000元\n刷卡1000元\n有外交官", "expected": "外交免稅證檢核通過，發票總計 1000，稅別記號 TZ，營業稅額為 0。", "highlight": ""},
+      {"seq": "006", "type": "外交官、已開支付", "cats": ["TAXABLE"], "scenario": "商品1000元\n刷卡700元，專商禮券300\n有外交官", "expected": "扣除已開專商禮券 300 元，發票開立 700 元（零稅率銷售額 700、稅額 0、稅別 TZ）。", "highlight": ""},
+      {"seq": "007", "type": "外交官、已開支付", "cats": ["TAXABLE", "VOUCHER_NO_INV"], "scenario": "商品1000元\n專商禮券1000\n有外交官", "expected": "【必檢】全額已開支付，不可印出電子發票，僅會印出銷貨明細表", "highlight": "voucher"},
+      {"seq": "008", "type": "免稅", "cats": ["EXEMPT"], "scenario": "商品1000元\n刷卡1000元\n無統編", "expected": "【必檢】注意免稅代號TN", "highlight": ""},
+      {"seq": "009", "type": "免稅、統編", "cats": ["EXEMPT"], "scenario": "商品1000元\n刷卡1000元\n統編16095410", "expected": "【必檢】注意免稅代號TN及連印不裁切", "highlight": "format"},
+      {"seq": "010", "type": "免稅、統編、已開支付", "cats": ["EXEMPT"], "scenario": "商品1000元\n刷卡700元，專商禮券300\n統編16095410", "expected": "【必檢】注意免稅代號TN及連印不裁切", "highlight": ""},
       {"seq": "011", "type": "外交官", "cats": ["EXEMPT"], "scenario": "免稅銷售，免稅商品 + 未開支付\n商品1000元\n刷卡1000元\n有外交官", "expected": "發票總計 1000，稅額 0，確認免稅／零稅率欄位歸屬正確。", "highlight": ""},
       {"seq": "012", "type": "外交官", "cats": ["EXEMPT"], "scenario": "免稅銷售，免稅商品 + 已開、未開支付\n商品1000元\n刷卡700元，專商禮券300\n有外交官", "expected": "扣除專商禮券 300 元後，發票開立 700 元，稅額 0。", "highlight": ""},
       {"seq": "013", "type": "外交官", "cats": ["EXEMPT", "VOUCHER_NO_INV"], "scenario": "免稅銷售，免稅商品 + 已開支付\n商品1000元\n專商禮券1000\n有外交官", "expected": "【必檢】全額專商禮券（未開發票），確認「未印出電子發票證明聯」，僅出銷貨明細表。", "highlight": "voucher"},
@@ -961,19 +961,26 @@
       tbody.innerHTML = filtered.map(item => {
         const state = caseState[item.seq] || { checked: false, note: '' };
 
-        // 宣告類型徽章樣式
-        let typeBadgeClass = 'bg-slate-100 text-slate-700 border-slate-200';
-        if (item.type.includes('外交官＋統編')) {
-          typeBadgeClass = 'bg-indigo-100 text-indigo-800 border-indigo-300 font-bold';
-        } else if (item.type.includes('統編')) {
-          typeBadgeClass = 'bg-amber-100 text-amber-800 border-amber-300 font-semibold';
-        } else if (item.type.includes('外交官')) {
-          typeBadgeClass = 'bg-sky-100 text-sky-800 border-sky-300 font-semibold';
-        } else if (item.type.includes('退貨')) {
-          typeBadgeClass = 'bg-rose-100 text-rose-800 border-rose-200 font-semibold';
-        } else if (item.type.includes('卡控')) {
-          typeBadgeClass = 'bg-purple-100 text-purple-800 border-purple-200 font-semibold';
-        }
+        // 宣告類型徽章樣式（支援多個宣告類型標籤分別渲染）
+        const renderTypeBadges = (typeStr) => {
+          return typeStr.split('、').map(tag => {
+            let badgeClass = 'bg-slate-100 text-slate-700 border-slate-200';
+            if (tag.includes('統編')) {
+              badgeClass = 'bg-amber-100 text-amber-800 border-amber-300 font-semibold';
+            } else if (tag.includes('外交官')) {
+              badgeClass = 'bg-sky-100 text-sky-800 border-sky-300 font-semibold';
+            } else if (tag.includes('已開支付')) {
+              badgeClass = 'bg-rose-50 text-rose-700 border-rose-200 font-semibold';
+            } else if (tag.includes('免稅')) {
+              badgeClass = 'bg-teal-50 text-teal-800 border-teal-200 font-semibold';
+            } else if (tag.includes('退貨')) {
+              badgeClass = 'bg-rose-100 text-rose-800 border-rose-200 font-semibold';
+            } else if (tag.includes('卡控')) {
+              badgeClass = 'bg-purple-100 text-purple-800 border-purple-200 font-semibold';
+            }
+            return `<span class="inline-block px-2 py-0.5 rounded-md border text-[11px] ${badgeClass}">${tag}</span>`;
+          }).join('');
+        };
 
         // 強調重點標籤
         let rowBg = state.checked ? 'bg-emerald-50/60' : 'hover:bg-slate-50';
@@ -997,9 +1004,9 @@
             </td>
             <td class="py-3 px-3 text-center align-top mono font-bold text-slate-700">${item.seq}</td>
             <td class="py-3 px-3 align-top">
-              <span class="inline-block px-2 py-0.5 rounded-md border text-[11px] ${typeBadgeClass}">
-                ${item.type}
-              </span>
+              <div class="flex flex-wrap gap-1">
+                ${renderTypeBadges(item.type)}
+              </div>
             </td>
             <td class="py-3 px-3 align-top text-slate-800 leading-relaxed">
               ${formatLines(item.scenario)}
